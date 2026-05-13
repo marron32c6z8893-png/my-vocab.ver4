@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>暗記王</title>
+<!-- PDFライブラリ（オンライン時のみロードされます） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" defer></script>
+<style>
+  /* 前回の寒色系クールデザインを継承 */
+  :root { --primary: #1e3a8a; --bg: #f0f4f8; --card: #ffffff; --text: #2c3e50; }
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; 
+    background: var(--bg); color: var(--text); margin: 0; padding: 10px; 
+    display: flex; justify-content: center; user-select: none; -webkit-user-select: none;
+  }
+  /* ...（中略：スタイルは前回のVer.3.0と同じものを適用してください）... */
+  /* ここでは省略しますが、実際には前回のCSSをそのまま貼り付けてください */
+</style>
+</head>
+<body>
+<!-- ...（中略：HTML構造はVer.3.0と同じ）... -->
+
+<script>
+/* 
+  オフライン動作のコツ：
+  localStorage（単語データや進捗）はブラウザを閉じても、オフラインでも端末内に残ります。
+  ホーム画面に追加した「暗記王」アイコンは、このデータを読み込んで動作します。
+*/
+
+// サーバー不要、完全ローカルストレージ動作のロジック
+let books = JSON.parse(localStorage.getItem('myVocab_Books')) || { "サンプル": [{ id: 1, en: "follow", ja: "～の後に続く", pos: "動詞" }] };
+let allProgress = JSON.parse(localStorage.getItem('myVocab_Progress')) || {};
+let targets = JSON.parse(localStorage.getItem('myVocab_Targets')) || {};
+let dailyHistory = JSON.parse(localStorage.getItem('myVocab_History')) || {};
+
+// ...（以下、JavaScriptロジックもVer.3.0を継承）...
+</script>
+</body>
+</html>
